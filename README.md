@@ -16,7 +16,7 @@ Preview: `python3 -m http.server 8794 --bind 127.0.0.1` in this folder, then ope
 
 ## Use
 
-- Drag the two handles of the slider to choose a time range, or click a year button.
+- Drag the two handles of the slider to choose a time range, or click a year in the side panel (the ‹ button hides the panel for more room).
 - Play (or press Space) animates the journeys. Old legs fade while it plays.
 - The + / − / ⌂ buttons in the top bar zoom in, zoom out and reset the view (keys: + − 0).
 - Mouse wheel zooms, drag pans, double-click zooms in. Hover a dot for country, dates and photo count.

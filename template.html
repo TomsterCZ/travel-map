@@ -18,27 +18,38 @@ h1 small{display:block;font-size:11px;font-weight:400;color:var(--dim);letter-sp
 .zoom{display:flex;gap:6px}.zoom button{width:34px;height:34px;padding:0;font-size:18px;line-height:1;border-radius:10px}
 .stats{display:flex;gap:14px;margin-left:auto;flex-wrap:wrap}
 .stat{text-align:right}.stat b{display:block;font-size:18px;font-variant-numeric:tabular-nums}.stat span{font-size:11px;color:var(--dim);text-transform:uppercase;letter-spacing:.6px}
-#bottom{left:16px;right:16px;bottom:14px;padding:12px 16px 10px}
+#bottom{left:16px;right:16px;bottom:12px;padding:8px 14px 4px}
+#side{left:16px;top:84px;bottom:92px;width:188px;padding:10px 10px 8px;display:flex;flex-direction:column;gap:8px;transition:transform .25s,opacity .25s}
+#side.off{transform:translateX(-215px);opacity:0;pointer-events:none}
+#side h2{margin:0;font-size:11px;font-weight:600;color:var(--dim);text-transform:uppercase;letter-spacing:.7px;display:flex;justify-content:space-between;align-items:center}
+#ylist{flex:1;overflow:auto;display:flex;flex-direction:column;gap:3px;margin:0 -4px;padding:0 4px}
+.yr{position:relative;display:flex;justify-content:space-between;align-items:center;padding:5px 8px;border-radius:9px;border:1px solid transparent;background:rgba(255,255,255,.03);cursor:pointer;overflow:hidden;font-variant-numeric:tabular-nums}
+.yr:hover{background:rgba(92,200,255,.12)}.yr.sel{border-color:var(--acc);background:rgba(92,200,255,.16)}
+.yr i{position:absolute;left:0;top:0;bottom:0;opacity:.28;border-radius:9px}
+.yr b,.yr span{position:relative;font-size:13px}.yr span{color:var(--dim);font-size:11px}
+.side-ctl{display:flex;flex-direction:column;gap:7px;border-top:1px solid rgba(255,255,255,.08);padding-top:8px}
+.side-ctl select,.side-ctl button{width:100%}
+#tog{position:fixed;left:16px;top:84px;z-index:3;width:34px;height:34px;padding:0;border-radius:10px;display:none}
+#side.off~#tog{display:block}
 .row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .dates{font-variant-numeric:tabular-nums;font-size:13px;white-space:nowrap}.dates b{color:var(--ink)}
 button,select{background:rgba(92,200,255,.14);color:var(--ink);border:1px solid rgba(92,200,255,.35);border-radius:10px;padding:6px 12px;font:inherit;cursor:pointer;transition:.15s}
 button:hover,select:hover{background:rgba(92,200,255,.28)}
 button.on{background:var(--acc);color:#04202e;border-color:var(--acc)}
-.chips{display:flex;gap:4px;flex-wrap:wrap}.chips button{padding:3px 8px;font-size:12px;border-radius:8px}
 label.t{display:flex;gap:6px;align-items:center;color:var(--dim);font-size:12px;cursor:pointer}
 /* range slider: two thumbs on one track */
-.rs{position:relative;flex:1;min-width:240px;height:34px}
-.rs .track{position:absolute;left:0;right:0;top:15px;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}
-.rs .fill{position:absolute;top:15px;height:4px;border-radius:2px;background:linear-gradient(90deg,#ff6b6b,#ffd166,#5cf08a,#5cc8ff,#b46bff,#ff6bd6)}
-.rs input{position:absolute;left:0;right:0;top:7px;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:20px}
+.rs{position:relative;flex:1;min-width:240px;height:40px}
+.rs .track{position:absolute;left:0;right:0;top:25px;height:4px;border-radius:2px;background:rgba(255,255,255,.12)}
+.rs .fill{position:absolute;top:25px;height:4px;border-radius:2px;background:linear-gradient(90deg,#ff6b6b,#ffd166,#5cf08a,#5cc8ff,#b46bff,#ff6bd6)}
+.rs input{position:absolute;left:0;right:0;top:17px;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:20px}
 .rs input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#fff;border:3px solid var(--acc);box-shadow:0 2px 8px #0008;cursor:pointer}
 .rs input::-moz-range-thumb{pointer-events:auto;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--acc);cursor:pointer}
 .rs input::-webkit-slider-runnable-track{background:none}.rs input::-moz-range-track{background:none}
-#spark{position:absolute;left:0;right:0;top:0;width:100%;height:14px;opacity:.7;pointer-events:none}
+#spark{position:absolute;left:0;right:0;top:2px;width:100%;height:18px;opacity:.7;pointer-events:none}
 #tip{position:fixed;pointer-events:none;background:rgba(5,12,18,.92);border:1px solid rgba(255,255,255,.12);padding:7px 10px;border-radius:10px;font-size:12px;display:none;z-index:5;max-width:260px}
 #tip b{font-size:13px}
-#priv{position:fixed;right:18px;top:92px;font-size:11px;color:var(--dim);z-index:2}
-@media(max-width:700px){.stats{margin-left:0}#priv{display:none}}
+#priv{position:fixed;right:18px;top:78px;font-size:11px;color:var(--dim);z-index:2}
+@media(max-width:700px){.stats{margin-left:0}#priv{display:none}#side{width:150px}}
 </style>
 </head>
 <body>
@@ -54,19 +65,24 @@ label.t{display:flex;gap:6px;align-items:center;color:var(--dim);font-size:12px;
   </div>
 </div>
 <div id="priv">__PRIVACY__</div>
-<div id="bottom" class="panel">
-  <div class="row" style="margin-bottom:6px">
-    <button id="play">▶ Play</button>
-    <div class="dates"><b id="ad"></b> &nbsp;→&nbsp; <b id="bd"></b></div>
-    <div class="chips" id="years"></div>
-    <span style="flex:1"></span>
+<div id="side" class="panel">
+  <h2>Years <button id="hide" title="Hide panel" style="padding:0 7px;font-size:13px;border-radius:7px">&lsaquo;</button></h2>
+  <div id="ylist"></div>
+  <div class="side-ctl">
     <label class="t"><input type="checkbox" id="short"> hide short legs</label>
     <label class="t"><input type="checkbox" id="trail" checked> fade old legs</label>
     <select id="proj" title="Map projection"><option value="ne">Natural Earth</option><option value="ee">Equal Earth</option><option value="me">Mercator</option></select>
     <button id="all">All time</button>
   </div>
-  <div class="rs"><canvas id="spark"></canvas><div class="track"></div><div class="fill" id="fill"></div>
-    <input id="a" type="range" min="0" max="1000" value="0"><input id="b" type="range" min="0" max="1000" value="1000"></div>
+</div>
+<button id="tog" title="Show years">&rsaquo;</button>
+<div id="bottom" class="panel">
+  <div class="row" style="margin-bottom:2px">
+    <button id="play">&#9654; Play</button>
+    <div class="dates"><b id="ad"></b> &nbsp;&rarr;&nbsp; <b id="bd"></b></div>
+    <div class="rs" style="flex:1"><canvas id="spark"></canvas><div class="track"></div><div class="fill" id="fill"></div>
+      <input id="a" type="range" min="0" max="1000" value="0"><input id="b" type="range" min="0" max="1000" value="1000"></div>
+  </div>
 </div>
 <div id="tip"></div>
 <script>
@@ -93,10 +109,11 @@ function buildProj(){ // pre-project every outline once per projection
  stopXY=S.map(s=>proj(s[1],s[0]));
 }
 let stopXY=[];
-function fit(){ // initial view: whole world fitted into the viewport
- const w=ext.x1-ext.x0,h=ext.y1-ext.y0,pad=Math.min(H*.22,150);
- const k=Math.min((W-20)/w,(H-pad-60)/h);
- return{k,x:W/2-(ext.x0+w/2)*k,y:H/2+60/2+ (ext.y0+h/2)*k-10}
+const sideOpen=()=>!$('side').classList.contains('off');
+function fit(){ // whole world fitted into the free area (right of the side panel, between top and bottom bars)
+ const L=sideOpen()&&W>700?216:0,T=84,Bm=82,w=ext.x1-ext.x0,h=ext.y1-ext.y0;
+ const aw=W-L-24,ah=H-T-Bm,k=Math.min(aw/w,ah/h);
+ return{k,x:L+12+aw/2-(ext.x0+w/2)*k,y:T+ah/2+(ext.y0+h/2)*k}
 }
 const sx=(X,v=view)=>X*v.k+v.x, sy=(Y,v=view)=>v.y-Y*v.k;
 
@@ -197,8 +214,8 @@ function onHover(e){
 }
 cv.addEventListener('pointerleave',()=>{$('tip').style.display='none';hover=null;dirty=true});
 function setRange(a,b){A.value=Math.round((a-minD)/(maxD-minD)*1000);B.value=Math.round((b-minD)/(maxD-minD)*1000);readRange();dirty=true}
-for(const el of[A,B])el.addEventListener('input',()=>{playing=false;$('play').classList.remove('on');$('play').textContent='▶ Play';readRange();dirty=true});
-$('all').onclick=()=>{playing=false;$('play').textContent='▶ Play';$('play').classList.remove('on');setRange(minD,maxD);tgt=fit()};
+for(const el of[A,B])el.addEventListener('input',()=>{playing=false;$('play').classList.remove('on');$('play').textContent='▶ Play';readRange();markYear(0);dirty=true});
+$('all').onclick=()=>{markYear(0);playing=false;$('play').textContent='▶ Play';$('play').classList.remove('on');setRange(minD,maxD);tgt=fit()};
 $('play').onclick=function(){
  if(playing){playing=false;this.textContent='▶ Resume';this.classList.remove('on');dirty=true;return}
  readRange();if(head==null||head>=hi-1)head=lo;playing=true;this.textContent='⏸ Pause';this.classList.add('on')};
@@ -206,9 +223,16 @@ for(const id of['short','trail'])$(id).onchange=()=>dirty=true;
 $('proj').onchange=e=>{pk=e.target.value;buildProj();const f=fit();view={...f};tgt={...f};dirty=true};
 addEventListener('keydown',e=>{if(e.code==='Space'){e.preventDefault();$('play').click()}});
 addEventListener('resize',resize);
-(function years(){const y0=yearOf(minD),y1=yearOf(maxD),box=$('years');
- for(let y=y0;y<=y1;y++){const b=document.createElement('button');b.textContent=y;b.style.borderColor=col((Date.UTC(y,5,1)-E0)/864e5,.6);
-  b.onclick=()=>{playing=false;$('play').textContent='▶ Play';$('play').classList.remove('on');setRange(Math.max(minD,(Date.UTC(y,0,1)-E0)/864e5),Math.min(maxD,(Date.UTC(y,11,31)-E0)/864e5))};box.appendChild(b)}})();
+function selectYear(y){playing=false;$('play').innerHTML='&#9654; Play';$('play').classList.remove('on');setRange(Math.max(minD,(Date.UTC(y,0,1)-E0)/864e5),Math.min(maxD,(Date.UTC(y,11,31)-E0)/864e5));markYear(y)}
+function markYear(y){document.querySelectorAll('.yr').forEach(e=>e.classList.toggle('sel',+e.dataset.y===y))}
+(function years(){const y0=yearOf(minD),y1=yearOf(maxD),box=$('ylist'),cnt={},cc={};
+ for(const s of S){const y=yearOf(s[2]);cnt[y]=(cnt[y]||0)+s[4];(cc[y]=cc[y]||new Set()).add(s[5])}
+ const mx=Math.max(...Object.values(cnt));
+ for(let y=y1;y>=y0;y--){const n=cnt[y]||0,c=cc[y]?cc[y].size:0,d=document.createElement('div');d.className='yr';d.dataset.y=y;
+  d.innerHTML=`<i style="width:${Math.max(3,n/mx*100)}%;background:${col((Date.UTC(y,5,1)-E0)/864e5,1)}"></i><b>${y}</b><span>${c} ${c===1?'country':'countries'} &middot; ${n.toLocaleString()}</span>`;
+  d.onclick=()=>selectYear(y);box.appendChild(d)}})();
+$('hide').onclick=()=>{$('side').classList.add('off');tgt=fit();dirty=true};
+$('tog').onclick=()=>{$('side').classList.remove('off');tgt=fit();dirty=true};
 $('sub').textContent=`${DATA.points.toLocaleString()} geotagged photos · ${dstr(minD).slice(0,4)}–${dstr(maxD).slice(0,4)}`;
 buildProj();resize();readRange();requestAnimationFrame(frame);
 </script>
