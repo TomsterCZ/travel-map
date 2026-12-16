@@ -28,14 +28,8 @@ def stops_for(prec):
             s=out[-1]; s["n"]+=1; s["t1"]=d; s["la"]+=(la-s["la"])/s["n"]; s["lo"]+=(lo-s["lo"])/s["n"]
         else: out.append(dict(la=la,lo=lo,t0=d,t1=d,n=1,cc=ISO3.get(cc,"")))
     return [[round(s["la"],1 if prec is not None else 3),round(s["lo"],1 if prec is not None else 3),s["t0"],s["t1"],s["n"],s["cc"]] for s in out]
-world=json.load(open(os.path.join(HERE,"world.geo.json")))
-def rnd(c): return [round(c[0],2),round(c[1],2)]+[]
-for f in world["features"]:
-    g=f["geometry"]; f["properties"]={"n":f["properties"]["name"]}
-    g["coordinates"]=json.loads(json.dumps(g["coordinates"]),parse_float=lambda x:round(float(x),2))
-W=json.dumps(world,separators=(",",":"))
 tpl=open(os.path.join(HERE,"template.html")).read()
 for name,prec in (("index.html",1),("index.local.html",None)):
     d=json.dumps({"stops":stops_for(prec),"epoch":"2000-01-01","points":len(pts)},separators=(",",":"))
-    open(os.path.join(HERE,name),"w").write(tpl.replace("/*__WORLD__*/null",W).replace("/*__DATA__*/null",d).replace("__PRIVACY__","Positions rounded to about 11 km" if prec is not None else "Exact positions: private"))
+    open(os.path.join(HERE,name),"w").write(tpl.replace("/*__DATA__*/null",d).replace("__PRIVACY__","Positions rounded to about 11 km" if prec is not None else "Exact positions: private"))
     print(name,os.path.getsize(os.path.join(HERE,name))//1024,"KB")

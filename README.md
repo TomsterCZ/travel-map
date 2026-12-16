@@ -2,17 +2,17 @@
 
 An interactive world map of every place the photo catalog has GPS for, drawn as curved arrows from stop to stop in time order.
 
-- `index.html` is the public version. It is one self-contained file: the map outlines and the data are inside, and it makes no network requests. Positions are rounded to about 11 km.
+- `index.html` is the public version. The journey data is inside the file. The map layers are loaded from `data/` as you zoom in (same site, nothing from outside). Positions are rounded to about 11 km.
+- `data/` holds the map layers: countries (50 m and 10 m detail), state and province borders, lakes, and places. They are made by `make_geo.py` from Natural Earth (public domain).
 - `index.local.html` is the same page with exact positions. Keep it private.
 - `build.py` rebuilds both files from the catalog (`../catalog/catalog.db`, opened read-only).
 - `template.html` is the page itself. `build.py` fills in the map and the data.
-- `world.geo.json` holds the country outlines (public-domain Natural Earth data, via the johan/world.geo.json repository).
 
 ## Rebuild
 
     cd "/Users/tomster/AI/09. Fotky/travel-map" && python3 build.py
 
-Preview: `python3 -m http.server 8794 --bind 127.0.0.1` in this folder, then open http://127.0.0.1:8794/index.html
+The page loads its map layers with fetch(), so it must be served over http (GitHub Pages or a local server), not opened as a file. Preview: `python3 -m http.server 8794 --bind 127.0.0.1` in this folder, then open http://127.0.0.1:8794/index.html
 
 ## Use
 
@@ -26,3 +26,7 @@ Preview: `python3 -m http.server 8794 --bind 127.0.0.1` in this folder, then ope
 ## Source of the data
 
 See `METHOD.md`.
+
+## Map detail
+
+Zoom in and the map sharpens in steps: country outlines at 50 m, then 10 m detail; state and province borders from about 2x; cities and country names from about 1.6x. Lakes are drawn as water.
